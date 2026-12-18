@@ -1,4 +1,4 @@
-// Entrypoint for THE SECOND TIDE. Copies the game and its
+// Entrypoint for THE TURNING TIDE. Copies the game and its
 // screenshots into the output folder and builds the dossier the
 // judge reads, using the kit's vendored library under the card
 // caps. The sheet is one large harbour table mid-chain — rival,

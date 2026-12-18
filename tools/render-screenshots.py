@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the four judge screenshots for THE SECOND TIDE at
+"""Render the four judge screenshots for THE TURNING TIDE at
 1024x640 from the real game in headless Chrome: 1 mid-chain
 cover (bait telegraphed), 2 title, 3 victory draft, 4 defeat."""
 import functools
@@ -35,7 +35,7 @@ for _ in range(40):
         time.sleep(0.5)
 
 shots = [
-    ("cover", "1-the-second-tide.jpg"),
+    ("cover", "1-the-turning-tide.jpg"),
     ("title", "2-title.jpg"),
     ("victory", "3-victory-draft.jpg"),
     ("defeat", "4-defeat.jpg"),

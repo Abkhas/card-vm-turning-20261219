@@ -1,4 +1,4 @@
-// THE SECOND TIDE — title, victory draft, defeat. The complete
+// THE TURNING TIDE — title, victory draft, defeat. The complete
 // arc on the sheet: title screen, table, win screen with a reward
 // draft, loss screen naming the cards that beat you.
 (function (root) {
@@ -23,7 +23,7 @@
     Table.backdrop(ctx);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 76px Georgia, serif';
-    ctx.fillText('THE SECOND TIDE', 512, 92);
+    ctx.fillText('THE TURNING TIDE', 512, 92);
     ctx.fillStyle = '#bfe8df'; ctx.font = 'italic 23px Georgia, serif';
     ctx.fillText('Every card has two ends. Flip the tide and they swap.', 512, 142);
 

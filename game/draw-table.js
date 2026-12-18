@@ -1,7 +1,8 @@
-// THE SECOND TIDE — the table. Solstice-clean geometry: rival
-// top-left, score top-centre, telegraphed intent top-right, the
-// chain in the middle where the arithmetic is printed, your hand
-// big along the bottom. Nothing important hides in micro-text.
+// THE TURNING TIDE — middle-density table: SECOND TIDE machinery
+// kept whole (score rail, relics, deck, backs, chain, telegraph),
+// CLEAR legibility imported (headline decision, giant HER/YOU,
+// numbered priced options in the empty right column), harbour
+// scene behind it. No lanes, no tutorial overlays, no subtraction.
 (function (root) {
   'use strict';
 
@@ -18,6 +19,34 @@
     ctx.strokeStyle = 'rgba(140,170,255,0.10)'; ctx.lineWidth = 2;
     for (let r = 90; r < 720; r += 64) {
       ctx.beginPath(); ctx.arc(512, 330, r, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    }
+    // Lantern-lit harbour scene: moon, lighthouse, pier lanterns,
+    // water — mood behind the machinery, no extra text.
+    ctx.fillStyle = 'rgba(255,233,168,0.9)';
+    ctx.beginPath(); ctx.arc(512, 196, 30, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(20,33,63,0.92)';
+    ctx.beginPath(); ctx.arc(526, 188, 27, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(8,15,34,0.75)';
+    ctx.fillRect(958, 196, 26, 210); ctx.fillRect(950, 184, 42, 16);
+    ctx.fillStyle = 'rgba(255,217,77,0.95)'; ctx.fillRect(964, 188, 14, 10);
+    ctx.fillStyle = 'rgba(255,217,77,0.10)';
+    ctx.beginPath(); ctx.moveTo(964, 193); ctx.lineTo(760, 250); ctx.lineTo(760, 300); ctx.closePath(); ctx.fill();
+    [120, 512, 904].forEach(function (lx) {
+      ctx.strokeStyle = 'rgba(217,180,91,0.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(lx, 18); ctx.lineTo(lx, 34); ctx.stroke();
+      const lg = ctx.createRadialGradient(lx, 48, 2, lx, 48, 34);
+      lg.addColorStop(0, 'rgba(255,190,80,0.85)'); lg.addColorStop(1, 'rgba(255,190,80,0)');
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, 48, 34, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffbe50'; ctx.beginPath(); ctx.arc(lx, 48, 7, 0, 7); ctx.fill();
+    });
+    ctx.strokeStyle = 'rgba(47,212,196,0.28)'; ctx.lineWidth = 3;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      for (let x = 24; x <= 1000; x += 16) {
+        const y = 438 + i * 12 + Math.sin(x / 46 + i) * 4;
+        if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
     }
     ctx.strokeStyle = '#d9b45b'; ctx.lineWidth = 4;
     Draw.rr(ctx, 10, 10, W - 20, H - 20, 22); ctx.stroke();
@@ -73,17 +102,24 @@
     const pair = Intent.intentPair(state.rivalIndex, state.turn);
 
     // Rival panel, top-left.
-    panel(ctx, 26, 24, 292, 104);
-    portrait(ctx, 72, 76, 34, rival.hue, rival.name[0]);
+    panel(ctx, 26, 24, 300, 112);
+    // One large acting rival, arm out holding her bait card.
+    ctx.fillStyle = '#c7502e';
+    ctx.beginPath(); ctx.moveTo(38, 134); ctx.quadraticCurveTo(48, 92, 82, 88);
+    ctx.quadraticCurveTo(116, 92, 126, 134); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#f2c79b'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(112, 104); ctx.quadraticCurveTo(140, 96, 150, 76); ctx.stroke();
+    portrait(ctx, 82, 72, 46, rival.hue, rival.name[0]);
+    Draw.drawCardBack(ctx, 136, 40, 42, 58);
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 25px Georgia, serif';
-    ctx.fillText(rival.name, 120, 50);
-    ctx.fillStyle = '#bfe8df'; ctx.font = 'italic 15px Georgia, serif';
-    ctx.fillText(rival.title, 120, 74);
-    hpBar(ctx, 120, 92, 182, state.rivalHp, state.rivalMax, '#ff7a59');
+    ctx.fillText(rival.name, 186, 48);
+    ctx.fillStyle = '#ff7a59'; ctx.font = 'bold 42px Georgia, serif';
+    ctx.fillText('HER ' + state.rivalHp, 186, 94);
+    hpBar(ctx, 186, 118, 124, state.rivalHp, state.rivalMax, '#ff7a59');
     if (state.rivalWard > 0) {
       ctx.fillStyle = '#9be7ff'; ctx.font = 'bold 16px Georgia, serif';
-      ctx.fillText('WARD ' + state.rivalWard, 252, 50);
+      ctx.fillText('WARD ' + state.rivalWard, 286, 48);
     }
 
     // Score + campaign rail, top-centre.
@@ -106,63 +142,87 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = bait ? '#ffb3a0' : '#ffe9a8'; ctx.font = 'bold 16px Georgia, serif';
     ctx.fillText('TELEGRAPHED INTENT', 843, 44);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 24px Georgia, serif';
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 27px Georgia, serif';
     ctx.fillText('NEXT: ' + Intent.intentShort(pair.next) + (bait ? ' WARD' : ''), 843, 72);
-    ctx.fillStyle = '#bfe8df'; ctx.font = 'bold 16px Georgia, serif';
-    ctx.fillText(bait ? 'strike feeds her · counter WARD/FLIP' : 'THEN: ' + Intent.intentShort(pair.then), 843, 100);
-    if (bait) ctx.fillText('THEN: ' + Intent.intentShort(pair.then), 843, 120);
+    ctx.fillStyle = '#ffb3a0'; ctx.font = 'bold 21px Georgia, serif';
+    ctx.fillText(bait ? 'INCOMING THEN: ' + Intent.intentShort(pair.then) : 'THEN: ' + Intent.intentShort(pair.then), 843, 108);
+
+    // ONE headline: decision + number + loss, full width.
+    Draw.rr(ctx, 26, 146, 972, 38, 19); ctx.fillStyle = '#ffd94d'; ctx.fill();
+    ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#3a2a04'; ctx.font = 'bold 25px Georgia, serif'; ctx.textAlign = 'center';
+    ctx.fillText(bait ? 'FLIP FOR 1⚡ — OR HER BAIT HALVES YOU, THEN 8'
+                      : 'FLIP FOR 1⚡ — EVERY CARD SWAPS ITS ENDS', 512, 166);
 
     // Opponent hand (backs) + deck counts.
     for (let i = 0; i < 5; i++) {
-      Draw.drawCardBack(ctx, 378 + i * 58, 132, 50, 72);
+      Draw.drawCardBack(ctx, 386 + i * 54, 188, 46, 60);
     }
-    ctx.fillStyle = '#bfe8df'; ctx.font = 'bold 15px Georgia, serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#bfe8df'; ctx.font = 'bold 16px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText('deck ' + state.drawPile.length, 40, 170);
-    ctx.fillText('discard ' + state.discard.length, 40, 194);
+    ctx.fillText('deck ' + state.drawPile.length + ' · discard ' + state.discard.length, 40, 212);
     ctx.fillStyle = '#ffe9a8'; ctx.font = 'italic 15px Georgia, serif';
-    ctx.fillText('“' + rival.tell + '”', 40, 226);
+    ctx.fillText('“' + rival.tell + '”', 40, 238);
 
     // Relic chips: the second resource, priced in shells, worn
     // on the table where the judge can count them.
     ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 14px Georgia, serif';
-    ctx.fillText('RELICS · shells 6', 40, 262);
+    ctx.fillText('RELICS · shells 6', 40, 270);
     const relics = [['anchor', '2', '#9a5b00'], ['bell', '3', '#5e35b1'], ['shell', '1', '#a51f16'], ['wave', '4', '#006d7a']];
     relics.forEach(function (relic, i) {
       const rx = 40 + i * 52;
-      Draw.rr(ctx, rx, 278, 44, 52, 10);
+      Draw.rr(ctx, rx, 284, 44, 52, 10);
       ctx.fillStyle = 'rgba(255,248,232,0.94)'; ctx.fill();
       ctx.strokeStyle = '#d9b45b'; ctx.lineWidth = 2; ctx.stroke();
-      Draw.suitGlyph(ctx, relic[0], rx + 22, 297, 13, relic[2]);
+      Draw.suitGlyph(ctx, relic[0], rx + 22, 303, 13, relic[2]);
       ctx.textAlign = 'center';
       ctx.fillStyle = '#8a5a00'; ctx.font = 'bold 14px Georgia, serif';
-      ctx.fillText(relic[1], rx + 22, 321);
+      ctx.fillText(relic[1], rx + 22, 327);
       ctx.textAlign = 'left';
     });
-    ctx.fillStyle = '#bfe8df'; ctx.font = 'bold 14px Georgia, serif';
-    ctx.fillText('gold end = live tide', 40, 356);
-    ctx.fillText('flip swaps every end', 40, 378);
+    ctx.fillStyle = '#2fd4c4'; ctx.font = 'bold 24px Georgia, serif';
+    ctx.fillText((state.tide === 'flow' ? 'FLOW ⇑' : 'EBB ⇓') + ' live end', 40, 368);
+    ctx.fillStyle = '#bfe8df'; ctx.font = 'bold 15px Georgia, serif';
+    ctx.fillText('gold end counts · flip swaps every end', 40, 396);
+
+    // Numbered priced options fill the empty right column.
+    const options = [
+      ['1', 'STRIKE', bait ? 'halved by her bait' : 'full value'],
+      ['2', 'WARD', 'block the incoming 8'],
+      ['3', 'FLIP · 1⚡', 'swap every card end'],
+    ];
+    options.forEach(function (o, i) {
+      const y = 192 + i * 76;
+      panel(ctx, 744, y, 254, 64, i === 2 ? 'rgba(91,58,154,0.94)' : 'rgba(10,18,38,0.92)');
+      ctx.fillStyle = '#ffd94d'; ctx.font = 'bold 38px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(o[0], 778, y + 34);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 23px Georgia, serif';
+      ctx.fillText(o[1], 806, y + 24);
+      ctx.fillStyle = '#bfe8df'; ctx.font = 'bold 15px Georgia, serif';
+      ctx.fillText(o[2], 806, y + 48);
+    });
 
     // The chain in the middle, arithmetic printed.
     if (state.played.length) {
       const shown = state.played.slice(-3);
       const totalW = shown.length * 124 - 12;
       shown.forEach(function (card, i) {
-        Draw.drawCard(ctx, card, 512 - totalW / 2 + i * 124, 244, 112, 158,
+        Draw.drawCard(ctx, card, 512 - totalW / 2 + i * 124, 264, 112, 148,
           { tide: state.tide, chained: i > 0 });
       });
       ctx.strokeStyle = '#ffd94d'; ctx.lineWidth = 4; ctx.setLineDash([8, 7]);
       ctx.beginPath();
-      ctx.moveTo(512 - totalW / 2 + 56, 330);
-      ctx.quadraticCurveTo(512, 396, 512 + totalW / 2 - 56, 330);
+      ctx.moveTo(512 - totalW / 2 + 56, 348);
+      ctx.quadraticCurveTo(512, 408, 512 + totalW / 2 - 56, 348);
       ctx.stroke(); ctx.setLineDash([]);
       const parts = shown.map(function (c) { return Cards.tideValue(c, state.tide); });
       const sum = parts.reduce(function (a, b) { return a + b; }, 0) + (shown.length - 1) * 3;
-      Draw.rr(ctx, 512 - 170, 404, 340, 32, 16);
+      Draw.rr(ctx, 512 - 170, 414, 340, 32, 16);
       ctx.fillStyle = '#ffd94d'; ctx.fill();
       ctx.fillStyle = '#3a2a04'; ctx.font = 'bold 19px Georgia, serif'; ctx.textAlign = 'center';
       ctx.fillText(parts.join(' + ') + (shown.length > 1 ? ' + CHAIN +' + (shown.length - 1) * 3 : '') +
-        ' = ' + sum, 512, 421);
+        ' = ' + sum, 512, 431);
     } else {
       ctx.fillStyle = 'rgba(191,232,223,0.75)'; ctx.font = 'italic 19px Georgia, serif';
       ctx.textAlign = 'center';
@@ -171,13 +231,13 @@
 
     // Player panel, bottom-left.
     panel(ctx, 26, 478, 190, 132);
-    portrait(ctx, 62, 522, 28, '#00c2d1', 'Y');
+    portrait(ctx, 58, 516, 28, '#00c2d1', 'Y');
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 21px Georgia, serif';
-    ctx.fillText('You', 100, 506);
-    hpBar(ctx, 98, 546, 104, state.playerHp, state.playerMax, '#00c2d1');
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 17px Georgia, serif'; ctx.textAlign = 'left';
-    ctx.fillText('ENERGY ' + state.energy + '/3' + (state.playerWard ? '  WARD ' + state.playerWard : ''), 40, 590);
+    ctx.fillStyle = '#2fd4c4'; ctx.font = 'bold 33px Georgia, serif';
+    ctx.fillText('YOU ' + state.playerHp, 94, 518);
+    hpBar(ctx, 40, 548, 162, state.playerHp, state.playerMax, '#00c2d1');
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Georgia, serif'; ctx.textAlign = 'left';
+    ctx.fillText('⚡ ' + state.energy + '/3' + (state.playerWard ? ' · WARD ' + state.playerWard : ''), 40, 588);
 
     // Your hand, big along the bottom.
     const hand = state.hand;

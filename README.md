@@ -1,13 +1,13 @@
-# THE SECOND TIDE
+# THE TURNING TIDE
 
 [![make.fun](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/c/best-card-game-20261218-0000)
-[![rank](https://make.fun/badge/best-card-game-20261218-0000/Abkhas/card-vm-20261218/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
-[![reward](https://make.fun/badge/best-card-game-20261218-0000/Abkhas/card-vm-20261218/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/Abkhas/card-vm-turning-20261219/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/Abkhas/card-vm-turning-20261219/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
 
 **Every card has two ends. Flip the tide and they swap.**
 A harbour card duel against twelve named rivals who print their
 intent before you move: NEXT bait — strike into it and Mara Venn
-gains +6 ward while your blow halves — THEN attack 9. Counter
+gains +6 ward while your blow halves — THEN attack 8. Counter
 with ward, flip the tide so every card on the table swaps its
 FLOW and EBB values, or chain suits (match a suit or step a
 value, +3 a link, arithmetic printed on the table) and burst
